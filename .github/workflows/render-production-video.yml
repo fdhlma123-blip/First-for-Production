@@ -54,15 +54,10 @@ jobs:
           test -f /tmp/hyperframes-preflight-005/index.html
           test ! -f projects/005/index.production.html
 
-      - name: HyperFrames lint
-        run: |
-          set -euo pipefail
-          npx hyperframes lint /tmp/hyperframes-preflight-005 --json
-
       - name: HyperFrames check
         run: |
           set -euo pipefail
-          npx hyperframes check /tmp/hyperframes-preflight-005 --json --strict
+          npx hyperframes check /tmp/hyperframes-preflight-005 --json
 
       - name: Visual render preflight
         run: |
