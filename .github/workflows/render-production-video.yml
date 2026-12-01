@@ -44,29 +44,33 @@ jobs:
           npx hyperframes doctor --json
           npx hyperframes browser ensure
 
-      - name: Prepare visual-only preflight
+      - name: Prepare isolated visual-only preflight
         run: |
           set -euo pipefail
           grep -F 'src="assets/voice.wav"' projects/005/index.html
-          cp projects/005/index.html projects/005/index.production.html
-          sed -i '/<audio id="voice"/d' projects/005/index.html
-          test ! -f projects/005/index.html.tmp
+          rm -rf /tmp/hyperframes-preflight-005
+          cp -a projects/005 /tmp/hyperframes-preflight-005
+          sed -i '/<audio id="voice"/d' /tmp/hyperframes-preflight-005/index.html
+          test -f /tmp/hyperframes-preflight-005/index.html
+          test ! -f projects/005/index.production.html
 
       - name: HyperFrames lint
-        run: npm run lint:video
+        run: |
+          set -euo pipefail
+          npx hyperframes lint /tmp/hyperframes-preflight-005 --json
 
       - name: HyperFrames check
         run: |
           set -euo pipefail
-          npx hyperframes check projects/005 --json --strict
+          npx hyperframes check /tmp/hyperframes-preflight-005 --json --strict
 
       - name: Visual render preflight
         run: |
           set -euo pipefail
-          mkdir -p projects/005/out
+          mkdir -p /tmp/hyperframes-preflight-005/out
           npx hyperframes render \
-            -c projects/005/index.html \
-            -o projects/005/out/visual_preflight_005.mp4 \
+            -c /tmp/hyperframes-preflight-005/index.html \
+            -o /tmp/hyperframes-preflight-005/out/visual_preflight_005.mp4 \
             --fps 30 \
             --quality standard \
             --strict
@@ -74,18 +78,18 @@ jobs:
       - name: Inspect visual render
         run: |
           set -euo pipefail
-          test -s projects/005/out/visual_preflight_005.mp4
+          test -s /tmp/hyperframes-preflight-005/out/visual_preflight_005.mp4
           ffprobe -v error \
             -show_entries format=duration,size \
             -show_entries stream=codec_name,width,height,r_frame_rate \
             -of default=noprint_wrappers=1 \
-            projects/005/out/visual_preflight_005.mp4
+            /tmp/hyperframes-preflight-005/out/visual_preflight_005.mp4
 
       - name: Upload visual preflight
         uses: actions/upload-artifact@v4
         with:
           name: production-motion-visual-preflight-005
-          path: projects/005/out/visual_preflight_005.mp4
+          path: /tmp/hyperframes-preflight-005/out/visual_preflight_005.mp4
           if-no-files-found: error
           retention-days: 7
 
