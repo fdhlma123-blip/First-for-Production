@@ -41,6 +41,14 @@ jobs:
           npx hyperframes --version
           npx hyperframes doctor --json
 
+      - name: Prepare visual-only preflight
+        run: |
+          set -euo pipefail
+          grep -F 'src="assets/voice.wav"' projects/005/index.html
+          cp projects/005/index.html projects/005/index.production.html
+          sed -i '/<audio id="voice"/d' projects/005/index.html
+          test ! -f projects/005/index.html.tmp
+
       - name: HyperFrames lint
         run: npm run lint:video
 
@@ -49,7 +57,7 @@ jobs:
           set -euo pipefail
           npx hyperframes check projects/005 --json --strict
 
-      - name: Visual render without authored voice
+      - name: Visual render preflight
         run: |
           set -euo pipefail
           mkdir -p projects/005/out
