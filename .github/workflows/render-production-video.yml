@@ -43,7 +43,6 @@ jobs:
           npx hyperframes --version
           npx hyperframes doctor --json
           npx hyperframes browser ensure
-          npx hyperframes browser ensure
 
       - name: Prepare visual-only preflight
         run: |
@@ -92,7 +91,6 @@ jobs:
 
   production-render:
     needs: visual-preflight
-    if: \${{ hashFiles('projects/005/assets/voice.wav') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
