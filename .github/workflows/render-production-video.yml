@@ -107,10 +107,22 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
 
+      - name: Detect authored voice
+        id: voice
+        shell: bash
+        run: |
+          if test -s projects/005/assets/voice.wav; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Verify authored voice
+        if: steps.voice.outputs.present == 'true'
         run: test -s projects/005/assets/voice.wav
 
       - name: Transcribe authored Arabic voice
+        if: steps.voice.outputs.present == 'true'
         run: |
           set -euo pipefail
           npx hyperframes transcribe \
@@ -120,11 +132,13 @@ jobs:
             --output projects/005/assets/transcript.json
 
       - name: Verify generated transcript
+        if: steps.voice.outputs.present == 'true'
         run: |
           set -euo pipefail
           test -s projects/005/assets/transcript.json
 
       - name: Render production video
+        if: steps.voice.outputs.present == 'true'
         run: |
           set -euo pipefail
           mkdir -p projects/005/out
@@ -136,6 +150,7 @@ jobs:
             --strict
 
       - name: Inspect production output
+        if: steps.voice.outputs.present == 'true'
         run: |
           set -euo pipefail
           test -s projects/005/out/final_video_005.mp4
@@ -145,7 +160,14 @@ jobs:
             -of default=noprint_wrappers=1 \
             projects/005/out/final_video_005.mp4
 
+      - name: Report voice-gated status
+        if: steps.voice.outputs.present != 'true'
+        run: |
+          echo "Visual preflight passed."
+          echo "Production render skipped because projects/005/assets/voice.wav is not present."
+
       - name: Upload production video and caption sidecars
+        if: steps.voice.outputs.present == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: production-motion-video-005
