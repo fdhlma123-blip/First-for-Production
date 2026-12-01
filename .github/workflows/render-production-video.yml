@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [production-motion-engine]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
