@@ -1,0 +1,30 @@
+name: Bootstrap Motion-engine-FM into this repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    if: github.repository == 'fdhlma123-blip/First-for-Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Clone Motion-engine-FM source
+        run: |
+          git clone --no-tags --depth=1 https://github.com/fdhlma123-blip/Motion-engine-FM.git source
+
+      - name: Replace target branch with engine source
+        env:
+          TARGET_REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          set -euo pipefail
+          cd source
+          git remote remove origin || true
+          git remote add target "$TARGET_REPO"
+          git fetch target main
+          git push --force target HEAD:main
