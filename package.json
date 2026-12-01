@@ -7,6 +7,6 @@
     "render:video": "npx hyperframes render -c projects/005/index.html -o projects/005/out/final_video_005.mp4"
   },
   "devDependencies": {
-    "hyperframes": "^0.10.2"
+    "hyperframes": "0.10.2"
   }
 }
