@@ -3,7 +3,8 @@
   "title": "كيف يبني الذكاء الاصطناعي تطبيق أندرويد؟",
   "format": "1080x1920",
   "fps": 30,
-  "renderer": "HyperFrames",
+  "renderer": "HyperFrames 0.10.2",
   "voice": "projects/005/assets/voice.wav",
-  "subtitles": "projects/005/assets/subtitles.srt"
+  "subtitles": "HyperFrames automatic Whisper Arabic timing",
+  "fallback_subtitles": "projects/005/assets/subtitles.srt"
 }
