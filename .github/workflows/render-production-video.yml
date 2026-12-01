@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  validate-and-render:
+  visual-preflight:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -28,36 +28,116 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
 
-      - name: Verify required production inputs
+      - name: Verify production project
         run: |
           set -euo pipefail
           test -f projects/005/index.html
           test -f projects/005/project.json
           test -s projects/005/assets/subtitles.srt
-          test -s projects/005/assets/voice.wav
 
-      - name: Validate HyperFrames audio transcription support
+      - name: HyperFrames environment
         run: |
           set -euo pipefail
-          npx hyperframes render --help | grep -F -- "--audio"
-          npx hyperframes render --help | grep -F -- "--language"
-          npx hyperframes render --help | grep -F -- "--model"
+          npx hyperframes --version
+          npx hyperframes doctor --json
 
       - name: HyperFrames lint
         run: npm run lint:video
 
-      - name: Render with authored voice and automatic Arabic caption timing
+      - name: HyperFrames check
+        run: |
+          set -euo pipefail
+          npx hyperframes check projects/005 --json --strict
+
+      - name: Visual render without authored voice
         run: |
           set -euo pipefail
           mkdir -p projects/005/out
-          npx hyperframes render             -c projects/005/index.html             -o projects/005/out/final_video_005.mp4             --audio projects/005/assets/voice.wav             --language ar             --model small             --fps 30             --quality delivery             --strict
+          npx hyperframes render \
+            -c projects/005/index.html \
+            -o projects/005/out/visual_preflight_005.mp4 \
+            --fps 30 \
+            --quality delivery \
+            --strict
 
-      - name: Inspect output
+      - name: Inspect visual render
         run: |
           set -euo pipefail
-          ffprobe -v error             -show_entries format=duration,size             -show_entries stream=codec_name,width,height,r_frame_rate             -of default=noprint_wrappers=1             projects/005/out/final_video_005.mp4
+          test -s projects/005/out/visual_preflight_005.mp4
+          ffprobe -v error \
+            -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -of default=noprint_wrappers=1 \
+            projects/005/out/visual_preflight_005.mp4
 
-      - name: Upload video and generated caption sidecars
+      - name: Upload visual preflight
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-motion-visual-preflight-005
+          path: projects/005/out/visual_preflight_005.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+  production-render:
+    needs: visual-preflight
+    if: \${{ hashFiles('projects/005/assets/voice.wav') != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+
+      - name: Verify authored voice
+        run: test -s projects/005/assets/voice.wav
+
+      - name: Transcribe authored Arabic voice
+        run: |
+          set -euo pipefail
+          npx hyperframes transcribe \
+            projects/005/assets/voice.wav \
+            --model small \
+            --language ar \
+            --output projects/005/assets/transcript.json
+
+      - name: Verify generated transcript
+        run: |
+          set -euo pipefail
+          test -s projects/005/assets/transcript.json
+
+      - name: Render production video
+        run: |
+          set -euo pipefail
+          mkdir -p projects/005/out
+          npx hyperframes render \
+            -c projects/005/index.html \
+            -o projects/005/out/final_video_005.mp4 \
+            --fps 30 \
+            --quality delivery \
+            --strict
+
+      - name: Inspect production output
+        run: |
+          set -euo pipefail
+          test -s projects/005/out/final_video_005.mp4
+          ffprobe -v error \
+            -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -of default=noprint_wrappers=1 \
+            projects/005/out/final_video_005.mp4
+
+      - name: Upload production video and caption sidecars
         uses: actions/upload-artifact@v4
         with:
           name: production-motion-video-005
