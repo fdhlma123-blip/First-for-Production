@@ -43,6 +43,7 @@ jobs:
           npx hyperframes --version
           npx hyperframes doctor --json
           npx hyperframes browser ensure
+          npx hyperframes browser ensure
 
       - name: Prepare visual-only preflight
         run: |
@@ -68,7 +69,7 @@ jobs:
             -c projects/005/index.html \
             -o projects/005/out/visual_preflight_005.mp4 \
             --fps 30 \
-            --quality delivery \
+            --quality standard \
             --strict
 
       - name: Inspect visual render
@@ -149,7 +150,7 @@ jobs:
             -c projects/005/index.html \
             -o projects/005/out/final_video_005.mp4 \
             --fps 30 \
-            --quality delivery \
+            --quality standard \
             --strict
 
       - name: Inspect production output
