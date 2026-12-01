@@ -12,8 +12,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 body{font-family:NotoArabic,Arial,sans-serif}
 #main{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#102947 0,#07111f 58%,#050b14 100%)}
 .grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#29415c 1px,transparent 1px),linear-gradient(90deg,#29415c 1px,transparent 1px);background-size:72px 72px}
-.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
-.scene.active{opacity:1;visibility:visible}
+.scene{position:absolute;inset:0}
 .title{position:absolute;top:210px;left:70px;right:70px;text-align:center;color:var(--text);font-size:66px;font-weight:800;line-height:1.18}
 .kicker{position:absolute;top:145px;left:70px;right:70px;text-align:center;color:var(--blue);font-size:30px;font-weight:700}
 .sub{position:absolute;top:390px;left:100px;right:100px;text-align:center;color:var(--muted);font-size:36px;line-height:1.45}
@@ -36,10 +35,11 @@ body{font-family:NotoArabic,Arial,sans-serif}
 </style>
 </head>
 <body>
-<div id="main" data-composition-id="main" data-width="1080" data-height="1920" data-duration="60" data-fps="30">\n<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="60" data-volume="1"></audio>
+<div id="main" data-composition-id="main" data-width="1080" data-height="1920" data-duration="60" data-fps="30">
+<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="60" data-volume="1"></audio>
 <div class="grid"></div>
 
-<section class="scene clip active" data-start="0" data-duration="8">
+<section class="scene clip" data-start="0" data-duration="8">
 <div class="kicker">مِنَ الفِكْرَةِ إِلَى التَّطْبِيق</div>
 <div class="title">كَيْفَ يَبْنِي الذَّكَاءُ الاصْطِنَاعِيُّ تَطْبِيقَ أَنْدْرُويد؟</div>
 <div class="brain"></div><div class="phone"><div class="notch"></div></div>
@@ -53,33 +53,33 @@ body{font-family:NotoArabic,Arial,sans-serif}
 <div class="caption" id="cap1">بَدَلَ أَنْ تَبْدَأَ مِنَ الصِّفْرِ، يَسْتَطِيعُ الذَّكَاءُ الاصْطِنَاعِيُّ تَحْوِيلَ فِكْرَتِكَ إِلَى وَاجِهَةٍ</div>
 </section>
 
-<section class="scene" data-start="16" data-duration="9">
+<section class="scene clip" data-start="16" data-duration="9">
 <div class="title">مُرَاقَبَةُ الرَّامِ لَحْظَةً بِلَحْظَةٍ</div>
 <div class="card ram"><h2>اِسْتِهْلَاكُ RAM</h2><div class="metric">4.7 GB</div><div class="bar"><div class="fill"></div></div></div>
 <div class="caption" id="cap2">وَالْأَجْمَلُ أَنَّ التَّطْبِيقَ يُمْكِنُهُ عَرْضُ اسْتِهْلَاكِ الرَّامِ مَعَ أَرْقَامٍ وَرُسُومٍ وَاضِحَةٍ</div>
 </section>
 
-<section class="scene" data-start="25" data-duration="9">
+<section class="scene clip" data-start="25" data-duration="9">
 <div class="title">وَاجِهَةٌ تَشْرَحُ الأَرْقَامَ بَصَرِيًّا</div>
 <div class="card cpu"><h2>CPU</h2><div class="metric" style="color:var(--warn)">57%</div></div>
 <div class="card apps"><h2>التَّطْبِيقَات</h2><div class="app"><span>المُتَصَفِّح</span><span class="dot"></span></div><div class="app"><span>الفِيدْيُو</span><span class="dot"></span></div><div class="app"><span>الخَرَائِط</span><span class="dot"></span></div></div>
 <div class="caption" id="cap3">تَظْهَرُ أَمَامَكَ بِطَاقَةٌ لِلرَّامِ وَعَدَّادٌ لِلْمُعَالِجِ وَقَائِمَةٌ لِلتَّطْبِيقَاتِ</div>
 </section>
 
-<section class="scene" data-start="34" data-duration="8">
+<section class="scene clip" data-start="34" data-duration="8">
 <div class="title">وَالتَّعْدِيلُ يُمْكِنُ أَنْ يَكُونَ سَرِيعًا</div>
 <div class="card code">const ram = getMemoryUsage();<br>renderCard(ram);<br>updateChart(ram);<br>refreshUI();</div>
 <div class="phone"><div class="notch"></div></div>
 <div class="caption" id="cap4">ثُمَّ تَطْلُبُ تَعْدِيلًا جَدِيدًا فَيَتَغَيَّرُ الكُودُ وَالوَاجِهَةُ وَتُعَادُ بِنَاءُ النُّسْخَةِ</div>
 </section>
 
-<section class="scene" data-start="42" data-duration="8">
+<section class="scene clip" data-start="42" data-duration="8">
 <div class="title">لَكِنْهُ لَيْسَ سِحْرًا</div>
 <div class="warn"><div class="shield">!</div><div class="checks">✓ اِخْتَبِرِ التَّطْبِيقَ<br>✓ رَاجِعِ الصَّلَاحِيَّاتِ<br>✓ رَاقِبِ الأَدَاءَ</div></div>
 <div class="caption" id="cap5">لَكِنَّ الذَّكَاءَ الاصْطِنَاعِيَّ لَيْسَ سِحْرًا، عَلَيْكَ اخْتِبَارُ التَّطْبِيقِ وَمُرَاجَعَةُ الصَّلَاحِيَّاتِ وَالأَدَاءِ</div>
 </section>
 
-<section class="scene" data-start="50" data-duration="10">
+<section class="scene clip" data-start="50" data-duration="10">
 <div class="title final">أَنْتَ تُحَدِّدُ مَا تُرِيدُ<br>وَالذَّكَاءُ الاصْطِنَاعِيُّ يُسَرِّعُ التَّنْفِيذَ</div>
 <div style="position:absolute;left:100px;right:100px;top:1080px;text-align:center"><span class="pill">فِكْرَة ← طَلَب ← نَتِيجَة</span></div>
 <div class="caption" id="cap6">الفِكْرَةُ اليَوْمَ لَيْسَتْ أَنْ تَكْتُبَ كُلَّ سَطْرٍ بِنَفْسِكَ، بَلْ أَنْ تَعْرِفَ مَاذَا تُرِيدُ وَتَدَعَ الذَّكَاءَ الاصْطِنَاعِيَّ يُسَرِّعُ التَّنْفِيذَ</div>
@@ -95,12 +95,24 @@ const captions = [...document.querySelectorAll('.caption')];
 const tl = gsap.timeline({paused:true});
 scenes.forEach((s,i)=>{
   const start=Number(s.dataset.start), dur=Number(s.dataset.duration);
-  tl.to(s,{autoAlpha:1,duration:.25},start);
-  tl.to(s,{autoAlpha:0,duration:.25},start+dur-.25);
+  const visual=s.querySelectorAll('.title,.kicker,.sub,.brain,.phone,.arrow,.card,.code,.warn,.final,.pill');
+  if(visual.length){
+    tl.fromTo(
+      visual,
+      {opacity:0,y:24},
+      {opacity:1,y:0,duration:.35,stagger:.05,ease:"power3.out"},
+      start+.05
+    );
+  }
   const c=s.querySelector('.caption');
   if(c){
-    tl.to(c,{opacity:1,y:-8,duration:.18,ease:"power2.out"},start+.35);
-    tl.to(c,{opacity:0,y:8,duration:.16},start+dur-.45);
+    tl.fromTo(
+      c,
+      {opacity:0,y:12},
+      {opacity:1,y:-8,duration:.18,ease:"expo.out"},
+      start+.35
+    );
+    tl.to(c,{opacity:0,y:8,duration:.16,ease:"sine.inOut"},start+dur-.45);
   }
 });
 window.__timelines.main=tl;
