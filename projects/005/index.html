@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1080,height=1920">
-<script src="../../vendor/GSAP/dist/gsap.min.js"></script>
+<script src="assets/gsap.min.js"></script>
 <style>
 @font-face{font-family:NotoArabic;src:local("Noto Sans Arabic"),local("Noto Naskh Arabic"),sans-serif}
 :root{--bg:#07111f;--panel:#0e1d31;--text:#f5f7fa;--muted:#aab8ca;--accent:#58d6a0;--blue:#5aa9ff;--warn:#ffbf69}
@@ -39,47 +39,47 @@ body{font-family:NotoArabic,Arial,sans-serif}
 <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="60" data-volume="1"></audio>
 <div class="grid"></div>
 
-<section class="scene clip" data-start="0" data-duration="8">
+<section id="scene-intro" class="scene clip" data-start="0" data-duration="8">
 <div class="kicker">مِنَ الفِكْرَةِ إِلَى التَّطْبِيق</div>
 <div class="title">كَيْفَ يَبْنِي الذَّكَاءُ الاصْطِنَاعِيُّ تَطْبِيقَ أَنْدْرُويد؟</div>
 <div class="brain"></div><div class="phone"><div class="notch"></div></div>
 <div class="caption" id="cap0">تَخَيَّلْ أَنْ تَقُولَ لِلذَّكَاءِ الاصْطِنَاعِيِّ: أُرِيدُ تَطْبِيقًا يُرَاقِبُ اسْتِهْلَاكَ الرَّامِ</div>
 </section>
 
-<section class="scene clip" data-start="8" data-duration="8">
+<section id="scene-idea" class="scene clip" data-start="8" data-duration="8">
 <div class="title">مِنْ فِكْرَةٍ بَسِيطَةٍ إِلَى وَاجِهَةٍ</div>
 <div class="sub">يُمكِنُ لِلذَّكَاءِ الاصْطِنَاعِيِّ تَحْوِيلُ وَصْفِكَ إِلَى هَيْكَلٍ وَوَاجِهَةٍ قَابِلَةٍ لِلتَّجْرِبَةِ</div>
 <div class="brain"></div><div class="arrow"></div><div class="phone"><div class="notch"></div></div>
 <div class="caption" id="cap1">بَدَلَ أَنْ تَبْدَأَ مِنَ الصِّفْرِ، يَسْتَطِيعُ الذَّكَاءُ الاصْطِنَاعِيُّ تَحْوِيلَ فِكْرَتِكَ إِلَى وَاجِهَةٍ</div>
 </section>
 
-<section class="scene clip" data-start="16" data-duration="9">
+<section id="scene-ram" class="scene clip" data-start="16" data-duration="9">
 <div class="title">مُرَاقَبَةُ الرَّامِ لَحْظَةً بِلَحْظَةٍ</div>
 <div class="card ram"><h2>اِسْتِهْلَاكُ RAM</h2><div class="metric">4.7 GB</div><div class="bar"><div class="fill"></div></div></div>
 <div class="caption" id="cap2">وَالْأَجْمَلُ أَنَّ التَّطْبِيقَ يُمْكِنُهُ عَرْضُ اسْتِهْلَاكِ الرَّامِ مَعَ أَرْقَامٍ وَرُسُومٍ وَاضِحَةٍ</div>
 </section>
 
-<section class="scene clip" data-start="25" data-duration="9">
+<section id="scene-dashboard" class="scene clip" data-start="25" data-duration="9">
 <div class="title">وَاجِهَةٌ تَشْرَحُ الأَرْقَامَ بَصَرِيًّا</div>
 <div class="card cpu"><h2>CPU</h2><div class="metric" style="color:var(--warn)">57%</div></div>
 <div class="card apps"><h2>التَّطْبِيقَات</h2><div class="app"><span>المُتَصَفِّح</span><span class="dot"></span></div><div class="app"><span>الفِيدْيُو</span><span class="dot"></span></div><div class="app"><span>الخَرَائِط</span><span class="dot"></span></div></div>
 <div class="caption" id="cap3">تَظْهَرُ أَمَامَكَ بِطَاقَةٌ لِلرَّامِ وَعَدَّادٌ لِلْمُعَالِجِ وَقَائِمَةٌ لِلتَّطْبِيقَاتِ</div>
 </section>
 
-<section class="scene clip" data-start="34" data-duration="8">
+<section id="scene-code" class="scene clip" data-start="34" data-duration="8">
 <div class="title">وَالتَّعْدِيلُ يُمْكِنُ أَنْ يَكُونَ سَرِيعًا</div>
 <div class="card code">const ram = getMemoryUsage();<br>renderCard(ram);<br>updateChart(ram);<br>refreshUI();</div>
 <div class="phone"><div class="notch"></div></div>
 <div class="caption" id="cap4">ثُمَّ تَطْلُبُ تَعْدِيلًا جَدِيدًا فَيَتَغَيَّرُ الكُودُ وَالوَاجِهَةُ وَتُعَادُ بِنَاءُ النُّسْخَةِ</div>
 </section>
 
-<section class="scene clip" data-start="42" data-duration="8">
+<section id="scene-warning" class="scene clip" data-start="42" data-duration="8">
 <div class="title">لَكِنْهُ لَيْسَ سِحْرًا</div>
 <div class="warn"><div class="shield">!</div><div class="checks">✓ اِخْتَبِرِ التَّطْبِيقَ<br>✓ رَاجِعِ الصَّلَاحِيَّاتِ<br>✓ رَاقِبِ الأَدَاءَ</div></div>
 <div class="caption" id="cap5">لَكِنَّ الذَّكَاءَ الاصْطِنَاعِيَّ لَيْسَ سِحْرًا، عَلَيْكَ اخْتِبَارُ التَّطْبِيقِ وَمُرَاجَعَةُ الصَّلَاحِيَّاتِ وَالأَدَاءِ</div>
 </section>
 
-<section class="scene clip" data-start="50" data-duration="10">
+<section id="scene-final" class="scene clip" data-start="50" data-duration="10">
 <div class="title final">أَنْتَ تُحَدِّدُ مَا تُرِيدُ<br>وَالذَّكَاءُ الاصْطِنَاعِيُّ يُسَرِّعُ التَّنْفِيذَ</div>
 <div style="position:absolute;left:100px;right:100px;top:1080px;text-align:center"><span class="pill">فِكْرَة ← طَلَب ← نَتِيجَة</span></div>
 <div class="caption" id="cap6">الفِكْرَةُ اليَوْمَ لَيْسَتْ أَنْ تَكْتُبَ كُلَّ سَطْرٍ بِنَفْسِكَ، بَلْ أَنْ تَعْرِفَ مَاذَا تُرِيدُ وَتَدَعَ الذَّكَاءَ الاصْطِنَاعِيَّ يُسَرِّعُ التَّنْفِيذَ</div>
