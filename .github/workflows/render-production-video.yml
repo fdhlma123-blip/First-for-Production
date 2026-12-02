@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [production-motion-engine]
-  pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -78,7 +76,7 @@ jobs:
             -show_entries format=duration,size \
             -show_entries stream=codec_name,width,height,r_frame_rate \
             -of default=noprint_wrappers=1 \
-            /tmp/hyperframes-preflight-005/out/visual_preflight_005.mp4
+            projects/005-preflight/out/visual_preflight_005.mp4
 
       - name: Upload visual preflight
         uses: actions/upload-artifact@v4
