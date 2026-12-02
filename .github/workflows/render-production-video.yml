@@ -48,16 +48,16 @@ jobs:
         run: |
           set -euo pipefail
           grep -F 'src="assets/voice.wav"' projects/005/index.html
-          rm -rf /tmp/hyperframes-preflight-005
-          cp -a projects/005 /tmp/hyperframes-preflight-005
-          sed -i '/<audio id="voice"/d' /tmp/hyperframes-preflight-005/index.html
-          test -f /tmp/hyperframes-preflight-005/index.html
+          rm -rf projects/005-preflight
+          cp -a projects/005 projects/005-preflight
+          sed -i '/<audio id="voice"/d' projects/005-preflight/index.html
+          test -f projects/005-preflight/index.html
           test ! -f projects/005/index.production.html
 
       - name: HyperFrames check
         run: |
           set -euo pipefail
-          npx hyperframes check /tmp/hyperframes-preflight-005 --json
+          npx hyperframes check projects/005-preflight --json
 
       - name: Visual render preflight
         run: |
@@ -65,7 +65,7 @@ jobs:
           mkdir -p /tmp/hyperframes-preflight-005/out
           npx hyperframes render \
             -c /tmp/hyperframes-preflight-005/index.html \
-            -o /tmp/hyperframes-preflight-005/out/visual_preflight_005.mp4 \
+            -o projects/005-preflight/out/visual_preflight_005.mp4 \
             --fps 30 \
             --quality standard \
             --strict
@@ -84,9 +84,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: production-motion-visual-preflight-005
-          path: /tmp/hyperframes-preflight-005/out/visual_preflight_005.mp4
+          path: projects/005-preflight/out/visual_preflight_005.mp4
           if-no-files-found: error
           retention-days: 7
+
+      - name: Cleanup visual preflight workspace
+        if: always()
+        run: rm -rf projects/005-preflight
 
   production-render:
     needs: visual-preflight
