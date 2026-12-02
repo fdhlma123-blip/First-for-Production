@@ -29,7 +29,8 @@ body{font-family:NotoArabic,Arial,sans-serif}
 .cpu{left:100px;top:1080px;width:380px;height:260px}.apps{right:100px;top:1080px;width:500px;height:420px}
 .app{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:30px;color:#dbe5ef}.dot{width:22px;height:22px;border-radius:50%;background:var(--blue)}
 .code{left:90px;top:650px;width:900px;height:570px;font-family:monospace;direction:ltr;text-align:left;color:#9fd2ff;font-size:27px;line-height:1.8}
-.warn{left:110px;right:110px;top:650px;text-align:center}.shield{font-size:150px;color:var(--warn)}.checks{margin-top:40px;font-size:34px;line-height:2;color:#e8edf3}
+.shield{position:absolute;left:430px;top:620px;width:220px;text-align:center;font-size:150px;line-height:1;color:var(--warn)}
+.checks{position:absolute;left:160px;right:160px;top:850px;text-align:center;font-size:34px;line-height:2;color:#e8edf3}
 .final{top:700px}.pill{display:inline-block;margin-top:70px;padding:20px 34px;border:3px solid #3c5c78;border-radius:999px;color:#bcd0e3;font-size:32px}
 .caption{position:absolute;left:70px;right:70px;bottom:150px;min-height:90px;padding:18px 28px;border-radius:26px;background:#000b;color:white;text-align:center;font-size:42px;font-weight:800;line-height:1.25;opacity:0}
 </style>
@@ -75,7 +76,8 @@ body{font-family:NotoArabic,Arial,sans-serif}
 
 <section id="scene-warning" class="scene clip" data-start="42" data-duration="8">
 <div class="title">لَكِنْهُ لَيْسَ سِحْرًا</div>
-<div class="warn"><div class="shield">!</div><div class="checks">✓ اِخْتَبِرِ التَّطْبِيقَ<br>✓ رَاجِعِ الصَّلَاحِيَّاتِ<br>✓ رَاقِبِ الأَدَاءَ</div></div>
+<div class="shield">!</div>
+<div class="checks">✓ اِخْتَبِرِ التَّطْبِيقَ<br>✓ رَاجِعِ الصَّلَاحِيَّاتِ<br>✓ رَاقِبِ الأَدَاءِ</div>
 <div class="caption" id="cap5">لَكِنَّ الذَّكَاءَ الاصْطِنَاعِيَّ لَيْسَ سِحْرًا، عَلَيْكَ اخْتِبَارُ التَّطْبِيقِ وَمُرَاجَعَةُ الصَّلَاحِيَّاتِ وَالأَدَاءِ</div>
 </section>
 
@@ -95,7 +97,7 @@ const captions = [...document.querySelectorAll('.caption')];
 const tl = gsap.timeline({paused:true});
 scenes.forEach((s,i)=>{
   const start=Number(s.dataset.start), dur=Number(s.dataset.duration);
-  const visual=s.querySelectorAll('.title,.kicker,.sub,.brain,.phone,.arrow,.card,.code,.warn,.final,.pill');
+  const visual=s.querySelectorAll('.title,.kicker,.sub,.brain,.phone,.arrow,.card,.code,.warn,.shield,.checks,.final,.pill');
   if(visual.length){
     tl.fromTo(
       visual,
