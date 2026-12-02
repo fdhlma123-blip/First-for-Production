@@ -62,9 +62,9 @@ jobs:
       - name: Visual render preflight
         run: |
           set -euo pipefail
-          mkdir -p /tmp/hyperframes-preflight-005/out
+          mkdir -p projects/005-preflight/out
           npx hyperframes render \
-            -c /tmp/hyperframes-preflight-005/index.html \
+            -c projects/005-preflight/index.html \
             -o projects/005-preflight/out/visual_preflight_005.mp4 \
             --fps 30 \
             --quality standard \
@@ -73,7 +73,7 @@ jobs:
       - name: Inspect visual render
         run: |
           set -euo pipefail
-          test -s /tmp/hyperframes-preflight-005/out/visual_preflight_005.mp4
+          test -s projects/005-preflight/out/visual_preflight_005.mp4
           ffprobe -v error \
             -show_entries format=duration,size \
             -show_entries stream=codec_name,width,height,r_frame_rate \
