@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080,height=1920">
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:NotoArabic;src:local("Noto Sans Arabic"),local("Noto Naskh Arabic"),sans-serif}
+:root{--bg:#07111f;--panel:#0e1d31;--text:#f5f7fa;--muted:#aab8ca;--accent:#58d6a0;--blue:#5aa9ff;--warn:#ffbf69}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:NotoArabic,Arial,sans-serif}
+#main{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#102947 0,#07111f 58%,#050b14 100%)}
+.grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#29415c 1px,transparent 1px),linear-gradient(90deg,#29415c 1px,transparent 1px);background-size:72px 72px}
+.scene{position:absolute;inset:0}
+.title{position:absolute;top:210px;left:70px;right:70px;text-align:center;color:var(--text);font-size:66px;font-weight:800;line-height:1.18}
+.kicker{position:absolute;top:145px;left:70px;right:70px;text-align:center;color:var(--blue);font-size:30px;font-weight:700}
+.sub{position:absolute;top:390px;left:100px;right:100px;text-align:center;color:var(--muted);font-size:36px;line-height:1.45}
+.phone{position:absolute;width:300px;height:560px;left:390px;top:690px;border:6px solid #71839a;border-radius:48px;background:#111d2d;box-shadow:0 30px 100px #0008}
+.phone:before{content:"";position:absolute;left:20px;right:20px;top:28px;bottom:28px;border-radius:34px;background:linear-gradient(145deg,#122c45,#07121f)}
+.notch{position:absolute;top:18px;left:112px;width:76px;height:20px;border-radius:12px;background:#050a10}
+.brain{position:absolute;width:190px;height:190px;left:445px;top:590px;border-radius:50%;background:#5b4bc4;border:6px solid #b9adff;box-shadow:0 0 70px #7b6cff55}
+.brain:after{content:"AI";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:white;font-size:54px;font-weight:900}
+.arrow{position:absolute;width:220px;height:10px;background:var(--blue);border-radius:10px;left:430px;top:860px}
+.arrow:after{content:"";position:absolute;right:-5px;top:-13px;border-left:30px solid var(--blue);border-top:18px solid transparent;border-bottom:18px solid transparent}
+.card{position:absolute;background:var(--panel);border:3px solid #355170;border-radius:34px;padding:34px;color:var(--text);box-shadow:0 25px 70px #0006}
+.ram{left:100px;right:100px;top:690px;height:330px}
+.card h2{font-size:38px}.metric{font-size:76px;font-weight:900;color:var(--accent);margin-top:20px}.bar{height:28px;background:#26384d;border-radius:20px;overflow:hidden;margin-top:20px}.fill{height:100%;width:58%;background:var(--accent);border-radius:20px}
+.cpu{left:100px;top:1080px;width:380px;height:260px}.apps{right:100px;top:1080px;width:500px;height:420px}
+.app{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:30px;color:#dbe5ef}.dot{width:22px;height:22px;border-radius:50%;background:var(--blue)}
+.code{left:90px;top:650px;width:900px;height:570px;font-family:monospace;direction:ltr;text-align:left;color:#9fd2ff;font-size:27px;line-height:1.8}
+.shield{position:absolute;left:430px;top:620px;width:220px;text-align:center;font-size:150px;line-height:1;color:var(--warn)}
+.checks{position:absolute;left:160px;right:160px;top:850px;text-align:center;font-size:34px;line-height:2;color:#e8edf3}
+.final{top:700px}.pill{display:inline-block;margin-top:70px;padding:20px 34px;border:3px solid #3c5c78;border-radius:999px;color:#bcd0e3;font-size:32px}
+.caption{position:absolute;left:70px;right:70px;bottom:150px;min-height:90px;padding:18px 28px;border-radius:26px;background:#000b;color:white;text-align:center;font-size:42px;font-weight:800;line-height:1.25;opacity:0}
+</style>
+</head>
+<body>
+<div id="main" data-composition-id="main" data-width="1080" data-height="1920" data-duration="60" data-fps="30">
+<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="60" data-volume="1"></audio>
+<div class="grid"></div>
+
+<section id="scene-intro" class="scene clip" data-start="0" data-duration="8">
+<div class="kicker">مِنَ الفِكْرَةِ إِلَى التَّطْبِيق</div>
+<div class="title">كَيْفَ يَبْنِي الذَّكَاءُ الاصْطِنَاعِيُّ تَطْبِيقَ أَنْدْرُويد؟</div>
+<div class="brain"></div><div class="phone"><div class="notch"></div></div>
+<div class="caption" id="cap0">تَخَيَّلْ أَنْ تَقُولَ لِلذَّكَاءِ الاصْطِنَاعِيِّ: أُرِيدُ تَطْبِيقًا يُرَاقِبُ اسْتِهْلَاكَ الرَّامِ</div>
+</section>
+
+<section id="scene-idea" class="scene clip" data-start="8" data-duration="8">
+<div class="title">مِنْ فِكْرَةٍ بَسِيطَةٍ إِلَى وَاجِهَةٍ</div>
+<div class="sub">يُمكِنُ لِلذَّكَاءِ الاصْطِنَاعِيِّ تَحْوِيلُ وَصْفِكَ إِلَى هَيْكَلٍ وَوَاجِهَةٍ قَابِلَةٍ لِلتَّجْرِبَةِ</div>
+<div class="brain"></div><div class="arrow"></div><div class="phone"><div class="notch"></div></div>
+<div class="caption" id="cap1">بَدَلَ أَنْ تَبْدَأَ مِنَ الصِّفْرِ، يَسْتَطِيعُ الذَّكَاءُ الاصْطِنَاعِيُّ تَحْوِيلَ فِكْرَتِكَ إِلَى وَاجِهَةٍ</div>
+</section>
+
+<section id="scene-ram" class="scene clip" data-start="16" data-duration="9">
+<div class="title">مُرَاقَبَةُ الرَّامِ لَحْظَةً بِلَحْظَةٍ</div>
+<div class="card ram"><h2>اِسْتِهْلَاكُ RAM</h2><div class="metric">4.7 GB</div><div class="bar"><div class="fill"></div></div></div>
+<div class="caption" id="cap2">وَالْأَجْمَلُ أَنَّ التَّطْبِيقَ يُمْكِنُهُ عَرْضُ اسْتِهْلَاكِ الرَّامِ مَعَ أَرْقَامٍ وَرُسُومٍ وَاضِحَةٍ</div>
+</section>
+
+<section id="scene-dashboard" class="scene clip" data-start="25" data-duration="9">
+<div class="title">وَاجِهَةٌ تَشْرَحُ الأَرْقَامَ بَصَرِيًّا</div>
+<div class="card cpu"><h2>CPU</h2><div class="metric" style="color:var(--warn)">57%</div></div>
+<div class="card apps"><h2>التَّطْبِيقَات</h2><div class="app"><span>المُتَصَفِّح</span><span class="dot"></span></div><div class="app"><span>الفِيدْيُو</span><span class="dot"></span></div><div class="app"><span>الخَرَائِط</span><span class="dot"></span></div></div>
+<div class="caption" id="cap3">تَظْهَرُ أَمَامَكَ بِطَاقَةٌ لِلرَّامِ وَعَدَّادٌ لِلْمُعَالِجِ وَقَائِمَةٌ لِلتَّطْبِيقَاتِ</div>
+</section>
+
+<section id="scene-code" class="scene clip" data-start="34" data-duration="8">
+<div class="title">وَالتَّعْدِيلُ يُمْكِنُ أَنْ يَكُونَ سَرِيعًا</div>
+<div class="card code">const ram = getMemoryUsage();<br>renderCard(ram);<br>updateChart(ram);<br>refreshUI();</div>
+<div class="phone"><div class="notch"></div></div>
+<div class="caption" id="cap4">ثُمَّ تَطْلُبُ تَعْدِيلًا جَدِيدًا فَيَتَغَيَّرُ الكُودُ وَالوَاجِهَةُ وَتُعَادُ بِنَاءُ النُّسْخَةِ</div>
+</section>
+
+<section id="scene-warning" class="scene clip" data-start="42" data-duration="8">
+<div class="title">لَكِنْهُ لَيْسَ سِحْرًا</div>
+<div class="shield">!</div>
+<div class="checks">✓ اِخْتَبِرِ التَّطْبِيقَ<br>✓ رَاجِعِ الصَّلَاحِيَّاتِ<br>✓ رَاقِبِ الأَدَاءِ</div>
+<div class="caption" id="cap5">لَكِنَّ الذَّكَاءَ الاصْطِنَاعِيَّ لَيْسَ سِحْرًا، عَلَيْكَ اخْتِبَارُ التَّطْبِيقِ وَمُرَاجَعَةُ الصَّلَاحِيَّاتِ وَالأَدَاءِ</div>
+</section>
+
+<section id="scene-final" class="scene clip" data-start="50" data-duration="10">
+<div class="title final">أَنْتَ تُحَدِّدُ مَا تُرِيدُ<br>وَالذَّكَاءُ الاصْطِنَاعِيُّ يُسَرِّعُ التَّنْفِيذَ</div>
+<div style="position:absolute;left:100px;right:100px;top:1080px;text-align:center"><span class="pill">فِكْرَة ← طَلَب ← نَتِيجَة</span></div>
+<div class="caption" id="cap6">الفِكْرَةُ اليَوْمَ لَيْسَتْ أَنْ تَكْتُبَ كُلَّ سَطْرٍ بِنَفْسِكَ، بَلْ أَنْ تَعْرِفَ مَاذَا تُرِيدُ وَتَدَعَ الذَّكَاءَ الاصْطِنَاعِيَّ يُسَرِّعُ التَّنْفِيذَ</div>
+</section>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const root = document.getElementById('main');
+const scenes = [...document.querySelectorAll('.scene')];
+const captions = [...document.querySelectorAll('.caption')];
+
+const tl = gsap.timeline({paused:true});
+scenes.forEach((s,i)=>{
+  const start=Number(s.dataset.start), dur=Number(s.dataset.duration);
+  const visual=s.querySelectorAll('.title,.kicker,.sub,.brain,.phone,.arrow,.card,.code,.warn,.shield,.checks,.final,.pill');
+  if(visual.length){
+    tl.fromTo(
+      visual,
+      {opacity:0,y:24},
+      {opacity:1,y:0,duration:.35,stagger:.05,ease:"power3.out"},
+      start+.05
+    );
+  }
+  const c=s.querySelector('.caption');
+  if(c){
+    tl.fromTo(
+      c,
+      {opacity:0,y:12},
+      {opacity:1,y:-8,duration:.18,ease:"expo.out"},
+      start+.35
+    );
+    tl.to(c,{opacity:0,y:8,duration:.16,ease:"sine.inOut"},start+dur-.45);
+  }
+});
+window.__timelines.main=tl;
+tl.seek(0);
+</script>
+</body>
+</html>

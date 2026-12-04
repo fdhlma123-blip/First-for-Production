@@ -1,0 +1,182 @@
+name: Render production motion video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [production-motion-engine]
+
+permissions:
+  contents: read
+
+jobs:
+  visual-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+
+      - name: Verify production project
+        run: |
+          set -euo pipefail
+          test -f projects/005/index.html
+          test -f projects/005/project.json
+          test -s projects/005/assets/subtitles.srt
+
+      - name: HyperFrames environment
+        run: |
+          set -euo pipefail
+          npx hyperframes --version
+          npx hyperframes doctor --json
+          npx hyperframes browser ensure
+
+      - name: Prepare isolated visual-only preflight
+        run: |
+          set -euo pipefail
+          grep -F 'src="assets/voice.wav"' projects/005/index.html
+          rm -rf projects/005-preflight
+          cp -a projects/005 projects/005-preflight
+          sed -i '/<audio id="voice"/d' projects/005-preflight/index.html
+          test -f projects/005-preflight/index.html
+          test ! -f projects/005/index.production.html
+
+      - name: HyperFrames check
+        run: |
+          set -euo pipefail
+          npx hyperframes check projects/005-preflight --json
+
+      - name: Visual render preflight
+        run: |
+          set -euo pipefail
+          mkdir -p projects/005-preflight/out
+          npx hyperframes render \
+            -c projects/005-preflight/index.html \
+            -o projects/005-preflight/out/visual_preflight_005.mp4 \
+            --fps 30 \
+            --quality standard \
+            --strict
+
+      - name: Inspect visual render
+        run: |
+          set -euo pipefail
+          test -s projects/005-preflight/out/visual_preflight_005.mp4
+          ffprobe -v error \
+            -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -of default=noprint_wrappers=1 \
+            projects/005-preflight/out/visual_preflight_005.mp4
+
+      - name: Upload visual preflight
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-motion-visual-preflight-005
+          path: projects/005-preflight/out/visual_preflight_005.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Cleanup visual preflight workspace
+        if: always()
+        run: rm -rf projects/005-preflight
+
+  production-render:
+    needs: visual-preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+
+      - name: Detect authored voice
+        id: voice
+        shell: bash
+        run: |
+          if test -s projects/005/assets/voice.wav; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify authored voice
+        if: steps.voice.outputs.present == 'true'
+        run: test -s projects/005/assets/voice.wav
+
+      - name: Transcribe authored Arabic voice
+        if: steps.voice.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          npx hyperframes transcribe \
+            projects/005/assets/voice.wav \
+            --model small \
+            --language ar \
+            --output projects/005/assets/transcript.json
+
+      - name: Verify generated transcript
+        if: steps.voice.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          test -s projects/005/assets/transcript.json
+
+      - name: Render production video
+        if: steps.voice.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p projects/005/out
+          npx hyperframes render \
+            -c projects/005/index.html \
+            -o projects/005/out/final_video_005.mp4 \
+            --fps 30 \
+            --quality standard \
+            --strict
+
+      - name: Inspect production output
+        if: steps.voice.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          test -s projects/005/out/final_video_005.mp4
+          ffprobe -v error \
+            -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -of default=noprint_wrappers=1 \
+            projects/005/out/final_video_005.mp4
+
+      - name: Report voice-gated status
+        if: steps.voice.outputs.present != 'true'
+        run: |
+          echo "Visual preflight passed."
+          echo "Production render skipped because projects/005/assets/voice.wav is not present."
+
+      - name: Upload production video and caption sidecars
+        if: steps.voice.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-motion-video-005
+          path: |
+            projects/005/out/final_video_005.mp4
+            projects/005/assets/subtitles.srt
+            projects/005/assets/transcript.json
+          if-no-files-found: error
+          retention-days: 7
